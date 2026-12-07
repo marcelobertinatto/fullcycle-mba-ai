@@ -50,7 +50,7 @@ ids = chunks_pg_vector.add_documents(chunks)
 user_input = input("Enter your question: ")
 
 # PGVector automatically embeds `user_input` and searches PostgreSQL
-# k=3 returns the top 3 most relevant PDF chunks
+# k=10 returns the top 10 most relevant PDF chunks
 matching_chunks = chunks_pg_vector.similarity_search_with_score(user_input, k=10)
 
 for i, (doc, score) in enumerate(matching_chunks, 1):
